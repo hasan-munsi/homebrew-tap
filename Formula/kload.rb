@@ -2,7 +2,7 @@ class Kload < Formula
   desc "Pick a Kubernetes cluster from all your kubeconfig files with the arrow keys"
   homepage "https://github.com/hasan-munsi/kload"
   url "https://github.com/hasan-munsi/kload/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "0000000000000000000000000000000000000000000000000000000000000000"
+  sha256 "0c91c922d818f26a1194c94fd342db5fdd540317c18aecb1628c0c1c4813887a"
   license "MIT"
   head "https://github.com/hasan-munsi/kload.git", branch: "main"
 
