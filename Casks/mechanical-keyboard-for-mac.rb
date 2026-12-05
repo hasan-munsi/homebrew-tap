@@ -11,6 +11,15 @@ cask "mechanical-keyboard-for-mac" do
 
   app "Mechanical Keyboard For Mac.app"
 
+  # The app is ad-hoc signed and not notarized (notarization needs a paid Developer ID),
+  # so Gatekeeper refuses to open it while the download carries a quarantine flag.
+  # Homebrew 7 removed the --no-quarantine option, so clear it here instead.
+  postflight do
+    system_command "/usr/bin/xattr",
+                   args: ["-dr", "com.apple.quarantine", "#{appdir}/Mechanical Keyboard For Mac.app"],
+                   must_succeed: false
+  end
+
   uninstall quit: "com.hasanmunsi.mechanicalkeyboardformac"
 
   zap trash: [
@@ -20,14 +29,14 @@ cask "mechanical-keyboard-for-mac" do
   ]
 
   caveats <<~EOS
-    This app is ad-hoc signed and is not notarized, so Gatekeeper will refuse to
-    open it unless Homebrew skips quarantine. Install it with:
-
-      brew install --cask --no-quarantine hasan-munsi/tap/mechanical-keyboard-for-mac
-
-    After launching, grant Accessibility access in
+    Grant Accessibility access before the app can do anything:
     System Settings > Privacy & Security > Accessibility.
-    That permission is what lets the app detect keypresses in order to play a sound.
-    The app makes no network requests of any kind.
+    That permission is what lets it detect keypresses in order to play a sound.
+    It makes no network requests of any kind.
+
+    This build is ad-hoc signed and not notarized, so its quarantine flag was
+    cleared during install. Verify it yourself at any time with:
+
+      codesign --verify --strict --verbose=2 "/Applications/Mechanical Keyboard For Mac.app"
   EOS
 end
