@@ -1,6 +1,6 @@
 cask "tactile" do
   version "1.0.0"
-  sha256 "PENDING_NEXT_RELEASE"
+  sha256 "c12160ab63d3b0a1f397374ddb69801073398c516226df639bd7315a292da853"
 
   url "https://github.com/hasan-munsi/tactile/releases/download/v#{version}/Tactile-#{version}.zip"
   name "Tactile"
